@@ -75,6 +75,41 @@ table.kp td.hid{color:transparent;background:repeating-linear-gradient(45deg,var
 .tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--mut);margin-right:4px}
 .timer{font-variant-numeric:tabular-nums;font-weight:700}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));background:#333;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;z-index:20}
+body.wide main{max-width:1180px}
+.reader{display:block}.side{display:none}
+@media(min-width:1000px){.reader{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}.side{display:block;position:sticky;top:64px;max-height:calc(100vh - 140px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}}
+.toc a{display:block;color:var(--fg);text-decoration:none;padding:6px 4px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}
+.toc a.th1,.toc a.th2{font-weight:700}.toc a.th4{padding-left:16px;font-size:13px}
+article.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:var(--fs,17px);line-height:1.75;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+article.note h1,article.note h2,article.note h3,article.note h4{scroll-margin-top:70px;line-height:1.35;color:var(--pri);margin:1.3em 0 .5em}
+article.note h1{font-size:1.35em}article.note h2{font-size:1.25em}article.note h3{font-size:1.15em;border-bottom:1px solid var(--line);padding-bottom:4px}article.note h4{font-size:1.05em}
+article.note p{margin:.5em 0}article.note ul,article.note ol{padding-left:1.4em;margin:.4em 0}article.note li{margin:.2em 0}article.note li>p{margin:.15em 0}
+article.note blockquote{margin:.3em 0 .3em .3em;padding-left:.8em;border-left:3px solid var(--line)}
+article.note img{max-width:100%;height:auto;border-radius:6px;cursor:zoom-in;display:block;margin:6px auto;background:#fff}
+article.note .tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+article.note table{border-collapse:collapse;font-size:.88em;min-width:60%}
+article.note th,article.note td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;overflow-wrap:normal;word-break:normal;min-width:4em}
+article.note th{background:var(--bg)}article.note td p,article.note th p{margin:.15em 0}
+article.note a{color:var(--pri)}
+mark{color:inherit;border-radius:2px}
+mark.hl.c-y,.c-y{background:rgba(255,214,0,.45)}mark.hl.c-g,.c-g{background:rgba(60,200,90,.35)}mark.hl.c-p,.c-p{background:rgba(255,105,180,.35)}
+mark.nend::after{content:"📝";font-size:.75em;vertical-align:super}
+mark.sh{background:rgba(255,150,0,.35)}mark.sh.cur{background:#ff9500;color:#000}
+mark.flash{outline:2px solid var(--pri)}
+.hlq{border-radius:4px;padding:1px 2px}
+.chip.on2{outline:2px solid var(--fg)}
+.hlbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.hlbar button{white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px;background:var(--card);color:var(--fg)}
+.hlbar button.c-y{background:rgba(255,214,0,.55)}.hlbar button.c-g{background:rgba(60,200,90,.45)}.hlbar button.c-p{background:rgba(255,105,180,.45)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheetin{background:var(--card);width:100%;max-width:640px;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.zoom{position:fixed;inset:0;background:#000;z-index:40;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+.zoom img{max-width:100%;max-height:100%;background:#fff}.zoom img.z2{max-width:none;max-height:none;width:200%;align-self:flex-start}
+.zbar{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;display:flex;gap:6px}.zbar button{border:0;border-radius:8px;padding:8px 12px;background:#fff;color:#000;font-size:14px}
+.findbar{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:14;display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;box-shadow:0 4px 16px rgba(0,0,0,.2);font-size:14px}
+.findbar button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;min-width:36px;height:34px}
+#hdr{display:flex;gap:4px}
+@media(min-width:700px){main{max-width:820px}}
 .hide{display:none!important}
 </style>
 </head>
@@ -86,6 +121,7 @@ table.kp td.hid{color:transparent;background:repeating-linear-gradient(45deg,var
  <button data-t="practice"><b>✎</b>練習</button>
  <button data-t="review"><b>↻</b>複習</button>
  <button data-t="cards"><b>▤</b>重點</button>
+ <button data-t="notes"><b>❡</b>筆記</button>
  <button data-t="stats"><b>▥</b>統計</button>
 </nav>
 <script>
@@ -145,15 +181,15 @@ function start(){
  if(SES&&!SES.finished&&SES.ids.every(id=>QI[id]))go('quiz');else go('home');
 }
 // ---- navigation ----
-let TAB='home';
+let TAB='home',VIEW=0;
 function setTitle(t,backFn){$('#title').textContent=t;const b=$('#back');if(backFn){b.classList.remove('hide');b.onclick=backFn}else b.classList.add('hide');$('#hdr').innerHTML=''}
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 function go(t,arg){
- clearInterval(window._tm);
- if(['home','practice','review','cards','stats'].includes(t))TAB=t;
+ VIEW++;P.hl=P.hl||[];P.nr=P.nr||{};clearInterval(window._tm);window.onscroll=null;document.onselectionchange=null;document.body.classList.remove('wide');document.querySelectorAll('.sheet,.zoom').forEach(e=>e.remove());
+ if(['home','practice','review','cards','notes','stats'].includes(t))TAB=t;
  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
  window.scrollTo(0,0);
- ({home,practice,review,cards,stats,quiz,settings,list:showList,card:showCard,result})[t](arg);
+ ({home,practice,review,cards,notes,stats,quiz,settings,list:showList,card:showCard,result,note:noteView,hls})[t](arg);
 }
 // ---- SRS ----
 function rec(id){return P.q[id]||(P.q[id]={n:0,c:0,w:0,iv:0})}
@@ -254,7 +290,7 @@ function quiz(){
  if(shown){const ok=sameSet(a.sel,q.answer);
   h+=`<div class="card"><div class="res ${a.sel.length?ok?'ok':'bad':'bad'}">${a.sel.length?ok?'答對':'答錯':'未作答'}　<span class="mut">正解：${q.answer.map(o=>L[inv[o]]).join('、')||'皆非'}</span></div>
   <div class="expl">${q.explanation.length?q.explanation.map(l=>`<p>${esc(l).replace(/\{([A-E])\}/g,(m,x)=>{const k=x.charCodeAt(0)-65;return inv[k]!=null?'<b>'+L[inv[k]]+'</b>':x})}</p>`).join(''):'<p class="mut">原始資料無詳解</p>'}
-  <p class="mut">出處：${esc(q.source)}</p>${cardLinks(id)}</div></div>`}
+  <p class="mut">出處：${esc(q.source)}</p>${cardLinks(id)}${noteLinks(id)}</div></div>`}
  if(s.mode==='test'&&!s.finished)h+=`<button class="btn" id="fin" style="width:100%;margin-bottom:10px">交卷</button>`;
  h+=`<div class="card"><div class="grid">${s.ids.map((x,k)=>{const aa=s.ans[x]||{sel:[]};let c='';if(s.finished||s.mode==='tutor'&&aa.done)c=aa.sel.length&&sameSet(aa.sel,QI[x].answer)?'ok':'bad';else if(aa.sel.length)c='ans';return `<button data-k="${k}" class="${c} ${k===s.i?'cur':''} ${s.flag[x]?'fl':''}">${k+1}</button>`}).join('')}</div></div>`;
  M.innerHTML=h;
@@ -267,6 +303,7 @@ function quiz(){
  const fb=$('#fin');if(fb)fb.onclick=()=>{const un=s.ids.filter(x=>!(s.ans[x]&&s.ans[x].sel.length)).length;if(confirm(un?`還有 ${un} 題未作答，確定交卷？`:'確定交卷？'))finishTest()};
  M.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{s.i=+b.dataset.k;saveSes();quiz();window.scrollTo(0,0)});
  M.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>go('card',b.dataset.card));
+ M.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>go('note',{ch:+b.dataset.note,from:'quiz'}));
 }
 function sameSet(a,b){return a.length===b.length&&a.every(x=>b.includes(x))}
 function finishTest(){const s=SES;clearInterval(window._tm);s.finished=true;s.end=Date.now();for(const id of s.ids){const A=s.ans[id]||{sel:[]};grade(id,!!A.sel.length&&sameSet(A.sel,QI[id].answer),s.flag[id])}saveSes();go('result')}
@@ -369,12 +406,164 @@ function settings(){
  <div class="card"><h2>Test 模式每題秒數</h2><input type="number" id="secs" min="20" max="600" value="${ST.secs}"></div>
  <div class="card"><h2>外觀</h2>${[['auto','跟隨系統'],['light','淺色'],['dark','深色']].map(([v,l])=>`<button class="chip ${ST.theme===v?'on':''}" data-th="${v}">${l}</button>`).join('')}</div>
  <div class="card"><h2>密碼</h2><button class="btn" id="fg">登出（忘記此裝置的密碼）</button></div>
- <div class="card"><h2>資料</h2><p class="mut">題庫 ${D.questions.length} 題、小卡 ${(D.cards||[]).length} 張，版本 ${esc(D.version||'')}</p><button class="btn" id="rs" style="color:var(--bad)">清除這台裝置的作答進度</button></div>`;
+ <div class="card"><h2>資料</h2><p class="mut">題庫 ${D.questions.length} 題、小卡 ${(D.cards||[]).length} 張、筆記 ${(D.notesCh||[]).length} 章，版本 ${esc(D.version||'')}</p><button class="btn" id="rs" style="color:var(--bad)">清除這台裝置的作答進度</button></div>`;
  $('#ex').onchange=e=>{ST.exam=e.target.value||'2027-05-15';saveS();toast('已更新')};
  $('#secs').onchange=e=>{ST.secs=Math.max(20,+e.target.value||90);saveS()};
  M.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{ST.theme=b.dataset.th;saveS();applyTheme();settings()});
  $('#fg').onclick=()=>{localStorage.removeItem('qb_pw');ST.remember=false;saveS();D=null;lockScreen('已登出')};
  $('#rs').onclick=()=>{if(confirm('確定清除所有作答紀錄？建議先到「統計」匯出備份。')){P={q:{},c:{}};saveP();SES=null;saveSes();toast('已清除')}};
+}
+// ---- notes (讀書筆記) ----
+let NX=null,NKEY=null;const NCACHE={};
+P.hl=P.hl||[];P.nr=P.nr||{};
+const NOTE_CACHE='qb-notes';
+const nurl=ch=>`notes/${ch==='index'?'index':String(ch).padStart(2,'0')}.bin?v=${D.notesVer}`;
+async function nkey(){return NKEY||(NKEY=await crypto.subtle.importKey('raw',b64(D.notesKey),'AES-GCM',false,['decrypt']))}
+async function nfetch(ch){
+ const u=nurl(ch);let r;
+ const c=await caches.open(NOTE_CACHE).catch(()=>null);
+ if(c)r=await c.match(u);
+ if(!r){r=await fetch(u);if(!r.ok)throw new Error('下載失敗');if(c)await c.put(u,r.clone()).catch(()=>{})}
+ const buf=new Uint8Array(await r.arrayBuffer());
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},await nkey(),buf.slice(12));
+ const s=new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return JSON.parse(await new Response(s).text());
+}
+async function nprune(){try{const c=await caches.open(NOTE_CACHE);for(const k of await c.keys())if(!k.url.includes('v='+D.notesVer))c.delete(k)}catch(e){}}
+async function nindex(){if(!NX){NX=await nfetch('index');NX.by={};NX.chapters.forEach(c=>NX.by[c.ch]=c);nprune()}return NX}
+async function nchapter(ch){return NCACHE[ch]||(NCACHE[ch]=(await nfetch(ch)).html)}
+function noteChsFor(q){if(!D.notesCh)return[];if(q.year==='OKU15')return D.notesCh.includes(q.ch)?[q.ch]:[];if(q.year==='OKU14')return((D.map14||{})[q.ch]||[]).filter(c=>D.notesCh.includes(c));return[]}
+function chQuestions(ch){return D.questions.filter(q=>q.year==='OKU15'&&q.ch===ch||q.year==='OKU14'&&((D.map14||{})[q.ch]||[]).includes(ch)).map(q=>q.id)}
+function noteLinks(qid){const cs=noteChsFor(QI[qid]);return cs.length?`<p>${cs.map(c=>`<button class="chip" data-note="${c}">📖 看本章筆記 Ch.${c}</button>`).join('')}</p>`:''}
+let NF=LS.get('qb_nf',{topic:'',kw:''});
+async function notes(){
+ setTitle('讀書筆記');const V0=VIEW;
+ if(!D.notesKey){M.innerHTML='<div class="card mut">這個版本的題庫沒有筆記。</div>';return}
+ M.innerHTML='<div class="card mut">載入筆記目錄中…</div>';
+ try{await nindex()}catch(e){M.innerHTML=`<div class="card">筆記目錄無法載入（${esc(e.message)}）。第一次使用需要連網。</div>`;return}
+ if(TAB!=='notes'||VIEW!==V0)return;
+ const C=NX.chapters,cache=await caches.open(NOTE_CACHE).catch(()=>null),have={};
+ if(cache)for(const c of C)have[c.ch]=!!(await cache.match(nurl(c.ch)));
+ const nd=C.filter(c=>have[c.ch]).length,tot=C.reduce((a,c)=>a+c.kb,0);
+ M.innerHTML=`<div class="card"><input type="text" id="nkw" placeholder="搜尋全部筆記（例：Gustilo、骨鬆）" value="${esc(NF.kw)}">
+ <div class="row" style="margin-top:8px"><button class="btn sm" id="nall">${nd===C.length?'✓ 已全部下載':'⬇ 下載全部筆記'}</button><span class="mut" id="nprog">離線可讀 ${nd}/${C.length} 章（全部約 ${Math.round(tot/1024)} MB）</span></div>
+ <div class="row" style="margin-top:6px"><button class="btn sm" id="nhl">🖍 我的畫線與註解（${P.hl.length}）</button></div><div id="nres"></div></div>
+ <div id="nlist"><div class="card"><button class="chip ${NF.topic?'':'on'}" data-t="">全部 ${C.length}</button>${TOPICS.map(t=>{const n=C.filter(c=>c.topic===t).length;return n?`<button class="chip ${NF.topic===t?'on':''}" data-t="${t}">${t} ${n}</button>`:''}).join('')}</div>
+ <div class="card">${C.filter(c=>!NF.topic||c.topic===NF.topic).map(c=>{const r=P.nr[c.ch];return `<button class="li" data-ch="${c.ch}">Ch.${c.ch}　${esc(c.title)}<small>${esc(c.topic)}　${c.heads.length} 節　${have[c.ch]?'✓ 離線可讀':c.kb+' KB'}${r?`　已讀到 ${Math.round(r*100)}%`:''}${P.hl.some(h=>h.ch===c.ch)?'　🖍':''}</small></button>`}).join('')}</div></div>`;
+ M.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{NF.topic=b.dataset.t;LS.set('qb_nf',NF);notes()});
+ M.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>go('note',{ch:+b.dataset.ch}));
+ $('#nhl').onclick=()=>go('hls');
+ $('#nall').onclick=async()=>{const b=$('#nall');b.disabled=true;let k=0,bad=0;for(const c of C){try{await nfetch(c.ch)}catch(e){bad++}k++;$('#nprog').textContent=`下載中 ${k}/${C.length}…`}$('#nprog').textContent=bad?`完成，${bad} 章失敗，請再試一次`:'全部筆記已可離線閱讀';b.textContent='✓ 已全部下載'};
+ let tm;const kw=$('#nkw');kw.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{NF.kw=kw.value;LS.set('qb_nf',NF);nsearch()},250)};
+ if(NF.kw)nsearch();
+}
+function nsearch(){
+ const q=(NF.kw||'').trim(),box=$('#nres'),list=$('#nlist');if(!box)return;
+ if(q.length<2){box.innerHTML='';list.classList.remove('hide');return}
+ list.classList.add('hide');
+ const ql=q.toLowerCase(),out=[];let total=0;
+ for(const c of NX.chapters){const t=NX.text[c.ch]||'',tl=t.toLowerCase();let i=tl.indexOf(ql),n=0;const sn=[];
+  while(i>=0){n++;if(sn.length<3)sn.push(t.slice(Math.max(0,i-30),i)+'\u0001'+t.slice(i,i+q.length)+'\u0002'+t.slice(i+q.length,i+q.length+40));i=tl.indexOf(ql,i+ql.length)}
+  if(n){total+=n;out.push([c,n,sn])}}
+ out.sort((a,b)=>b[1]-a[1]);
+ box.innerHTML=`<p class="mut">「${esc(q)}」共 ${total} 處，${out.length} 章</p>`+out.slice(0,40).map(([c,n,sn])=>`<button class="li" data-sch="${c.ch}">Ch.${c.ch}　${esc(c.title)}　<span class="tag">${n} 處</span>${sn.map(s=>`<small>…${esc(s).replace('\u0001','<mark>').replace('\u0002','</mark>')}…</small>`).join('')}</button>`).join('');
+ box.querySelectorAll('[data-sch]').forEach(b=>b.onclick=()=>go('note',{ch:+b.dataset.sch,find:q}));
+}
+// text-range helpers
+function textNodes(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);return a}
+function wrapRange(root,start,end,mk){ // wrap global char offsets [start,end)
+ let pos=0;const made=[];
+ for(const n of textNodes(root)){const L=n.data.length,a=pos,b=pos+L;pos=b;if(b<=start||a>=end||!n.data.trim()&&L<2)continue;
+  let node=n,s=Math.max(start,a)-a,e=Math.min(end,b)-a;
+  if(e<node.data.length)node.splitText(e);if(s>0)node=node.splitText(s);
+  const m=mk();node.parentNode.insertBefore(m,node);m.appendChild(node);made.push(m)}
+ return made;
+}
+function fullText(root){return textNodes(root).map(n=>n.data).join('')}
+function locate(full,q,pre){let best=-1,bs=-1,i=full.indexOf(q);while(i>=0){const p=full.slice(Math.max(0,i-pre.length),i);let s=0;for(let k=1;k<=Math.min(p.length,pre.length);k++){if(p[p.length-k]===pre[pre.length-k])s++;else break}if(s>bs){bs=s;best=i}i=full.indexOf(q,i+1)}return best}
+function applyHL(art,ch){
+ art.querySelectorAll('mark.hl').forEach(m=>{m.replaceWith(...m.childNodes)});art.normalize();
+ for(const h of P.hl.filter(h=>h.ch===ch)){const full=fullText(art),i=locate(full,h.q,h.pre||'');if(i<0)continue;
+  const ms=wrapRange(art,i,i+h.q.length,()=>{const m=document.createElement('mark');m.className='hl c-'+h.c+(h.note?' nt':'');m.dataset.h=h.id;return m});
+  if(ms.length&&h.note)ms[ms.length-1].classList.add('nend')}
+}
+function offsetOf(root,node,off){let pos=0;for(const n of textNodes(root)){if(n===node)return pos+off;pos+=n.data.length}
+ // node is an element: count text before child index
+ const r=document.createRange();r.setStart(root,0);r.setEnd(node,off);return r.toString().length}
+async function noteView(arg){
+ const ch=arg.ch,V0=VIEW;document.body.classList.add('wide');
+ const back=()=>{arg.from==='quiz'&&SES?go('quiz'):go(arg.from==='hls'?'hls':'notes')};
+ setTitle('Ch.'+ch,back);
+ M.innerHTML='<div class="card mut">載入筆記中…</div>';
+ let html;try{await nindex();html=await nchapter(ch)}catch(e){if(VIEW!==V0)return;M.innerHTML=`<div class="card">這章筆記無法載入（${esc(e.message)}）。若在離線狀態，請先連網開啟一次，或在筆記頁按「下載全部筆記」。</div>`;return}
+ if(VIEW!==V0)return;
+ const c=NX.by[ch]||{title:'',heads:[]},i=D.notesCh.indexOf(ch),pv=D.notesCh[i-1],nx=D.notesCh[i+1],qs=chQuestions(ch);
+ setTitle(`Ch.${ch} ${c.title}`,back);
+ $('#hdr').innerHTML=`<button class="ib" id="ntoc" title="目錄">☰</button><button class="ib" id="fsm">A−</button><button class="ib" id="fsp">A+</button>`;
+ const toc=`<div class="toc"><div class="mut" style="margin-bottom:4px">目錄</div>${c.heads.map(h=>`<a href="#${h[0]}" data-h="${h[0]}" class="t${h[1]}">${esc(h[2])}</a>`).join('')||'<span class="mut">（無標題）</span>'}</div>`;
+ M.innerHTML=`<div class="reader"><aside class="side">${toc}</aside><div class="rmain"><article class="note" id="art" style="--fs:${ST.fs||17}px">${html}</article>
+ <div class="card" style="margin-top:16px">${qs.length?`<button class="btn pri" id="nq" style="width:100%">做本章題目（${qs.length} 題）</button>`:'<p class="mut">本章目前沒有題目</p>'}
+ <div class="row" style="margin-top:8px">${pv?`<button class="btn sm" data-go="${pv}">‹ Ch.${pv}</button>`:''}<span class="sp"></span>${nx?`<button class="btn sm" data-go="${nx}">Ch.${nx} ›</button>`:''}</div></div></div></div>
+ <div class="sheet hide" id="tocs"><div class="sheetin">${toc}</div></div>
+ <div class="hlbar hide" id="hlbar"><button data-c="y" class="c-y">黃</button><button data-c="g" class="c-g">綠</button><button data-c="p" class="c-p">粉</button><button data-c="n">📝 註解</button></div>`;
+ const art=$('#art');
+ art.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+ applyHL(art,ch);
+ const jump=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({block:'start'});$('#tocs').classList.add('hide')};
+ M.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();jump(a.dataset.h)});
+ $('#ntoc').onclick=()=>{if(matchMedia('(min-width:1000px)').matches)document.querySelector('.side').scrollIntoView();else $('#tocs').classList.toggle('hide')};
+ $('#tocs').onclick=e=>{if(e.target.id==='tocs')$('#tocs').classList.add('hide')};
+ const fs=d=>{ST.fs=Math.max(13,Math.min(26,(ST.fs||17)+d));saveS();art.style.setProperty('--fs',ST.fs+'px')};
+ $('#fsm').onclick=()=>fs(-1);$('#fsp').onclick=()=>fs(1);
+ const nq=$('#nq');if(nq)nq.onclick=()=>startSession(shuffle([...qs]),'tutor','Ch.'+ch+' 題目');
+ M.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('note',{ch:+b.dataset.go}));
+ // image zoom
+ art.querySelectorAll('img').forEach(im=>im.onclick=()=>zoomImg(im.src));
+ // highlight tools
+ const bar=$('#hlbar');let selR=null;
+ const onSel=()=>{const s=getSelection();if(!s.rangeCount||s.isCollapsed){selR=null;bar.classList.add('hide');return}const r=s.getRangeAt(0);if(!art.contains(r.commonAncestorContainer)||!r.toString().trim()){selR=null;bar.classList.add('hide');return}selR=r.cloneRange();bar.classList.remove('hide')};
+ document.onselectionchange=onSel;
+ bar.onmousedown=e=>e.preventDefault();
+ bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!selR)return;const q=selR.toString();if(q.length>2000){toast('選取範圍太長');return}
+  const st=offsetOf(art,selR.startContainer,selR.startOffset),full=fullText(art);
+  const h={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ch,q,pre:full.slice(Math.max(0,st-30),st),c:b.dataset.c==='n'?'y':b.dataset.c,note:'',t:Date.now()};
+  P.hl.push(h);saveP();getSelection().removeAllRanges();bar.classList.add('hide');applyHL(art,ch);
+  if(b.dataset.c==='n')editHL(h.id,art,ch);else toast('已畫線')});
+ art.onclick=e=>{const m=e.target.closest('mark.hl');if(m&&getSelection().isCollapsed)editHL(m.dataset.h,art,ch)};
+ // reading position
+ const saveR=()=>{const H=document.documentElement.scrollHeight-innerHeight;if(H>0){P.nr[ch]=Math.min(1,Math.max(0,scrollY/H));saveP()}};
+ let st;window.onscroll=()=>{clearTimeout(st);st=setTimeout(saveR,400)};
+ if(arg.find){const full=fullText(art),fl=full.toLowerCase(),q=arg.find.toLowerCase(),hits=[];let k=fl.indexOf(q);while(k>=0&&hits.length<200){hits.push(k);k=fl.indexOf(q,k+q.length)}
+  const ms=[];for(let j=hits.length-1;j>=0;j--)ms.unshift(wrapRange(art,hits[j],hits[j]+q.length,()=>{const m=document.createElement('mark');m.className='sh';return m})[0]);
+  if(ms.length){let cur=0;const sb=document.createElement('div');sb.className='findbar';sb.innerHTML=`<span>「${esc(arg.find)}」<b id="fc">1</b>/${ms.length}</span><button id="fp">‹</button><button id="fn">›</button><button id="fx">✕</button>`;M.appendChild(sb);
+   const show=()=>{ms.forEach((m,j)=>m&&m.classList.toggle('cur',j===cur));ms[cur]&&ms[cur].scrollIntoView({block:'center'});$('#fc').textContent=cur+1};
+   $('#fp').onclick=()=>{cur=(cur-1+ms.length)%ms.length;show()};$('#fn').onclick=()=>{cur=(cur+1)%ms.length;show()};$('#fx').onclick=()=>{sb.remove();art.querySelectorAll('mark.sh').forEach(m=>m.replaceWith(...m.childNodes));art.normalize()};
+   setTimeout(show,50)}}
+ else if(arg.hl){setTimeout(()=>{const m=art.querySelector(`mark[data-h="${arg.hl}"]`);if(m){m.scrollIntoView({block:'center'});m.classList.add('flash')}},50)}
+ else if(P.nr[ch]>0.01){setTimeout(()=>{if(VIEW!==V0)return;window.scrollTo(0,P.nr[ch]*(document.documentElement.scrollHeight-innerHeight));toast('已回到上次閱讀位置')},50)}
+}
+function zoomImg(src){const o=document.createElement('div');o.className='zoom';o.innerHTML=`<img src="${src}"><div class="zbar"><button id="zz">放大 2×</button><button id="zx">關閉 ✕</button></div>`;document.body.appendChild(o);
+ const im=o.querySelector('img');o.querySelector('#zz').onclick=e=>{e.stopPropagation();im.classList.toggle('z2');e.target.textContent=im.classList.contains('z2')?'縮回':'放大 2×'};
+ o.querySelector('#zx').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()}}
+function editHL(id,art,ch){
+ const h=P.hl.find(x=>x.id===id);if(!h)return;
+ const o=document.createElement('div');o.className='sheet';o.innerHTML=`<div class="sheetin"><p class="hlq c-${h.c}">${esc(h.q.slice(0,300))}</p>
+ <div class="row">${['y','g','p'].map(c=>`<button class="chip c-${c} ${h.c===c?'on2':''}" data-c="${c}">${{y:'黃',g:'綠',p:'粉'}[c]}</button>`).join('')}</div>
+ <textarea id="hn" placeholder="寫下你的註解…">${esc(h.note||'')}</textarea>
+ <div class="row" style="margin-top:8px"><button class="btn" id="hdel" style="color:var(--bad)">刪除畫線</button><span class="sp"></span><button class="btn" id="hcl">取消</button><button class="btn pri" id="hsv">儲存</button></div></div>`;
+ document.body.appendChild(o);let col=h.c;
+ o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;o.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on2',x===b))});
+ const close=()=>o.remove();o.onclick=e=>{if(e.target===o)close()};o.querySelector('#hcl').onclick=close;
+ o.querySelector('#hsv').onclick=()=>{h.c=col;h.note=o.querySelector('#hn').value.trim();saveP();close();if(art)applyHL(art,ch);toast('已儲存')};
+ o.querySelector('#hdel').onclick=()=>{P.hl=P.hl.filter(x=>x.id!==id);saveP();close();if(art)applyHL(art,ch);else hls()};
+}
+async function hls(){
+ setTitle('我的畫線與註解',()=>go('notes'));
+ try{await nindex()}catch(e){}
+ const by={};P.hl.forEach(h=>(by[h.ch]=by[h.ch]||[]).push(h));
+ const ks=Object.keys(by).map(Number).sort((a,b)=>a-b);
+ M.innerHTML=ks.length?ks.map(ch=>`<div class="card"><h2>Ch.${ch}　${esc(NX&&NX.by[ch]?NX.by[ch].title:'')}</h2>${by[ch].sort((a,b)=>a.t-b.t).map(h=>`<button class="li" data-ch="${ch}" data-h="${h.id}"><span class="hlq c-${h.c}">${esc(h.q.slice(0,120))}</span>${h.note?`<small>📝 ${esc(h.note)}</small>`:''}</button>`).join('')}</div>`).join(''):'<div class="card mut">還沒有畫線。在筆記裡選取文字，下方會出現畫線工具列。</div>';
+ M.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>go('note',{ch:+b.dataset.ch,hl:b.dataset.h,from:'hls'}));
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 boot();
