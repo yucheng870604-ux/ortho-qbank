@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>更換題庫密碼</title>
+<style>body{font:16px -apple-system,"PingFang TC",sans-serif;max-width:480px;margin:30px auto;padding:0 14px}input,button{width:100%;font-size:16px;padding:10px;margin:6px 0;box-sizing:border-box}</style></head><body>
+<h2>更換題庫密碼</h2><p>選擇目前的 data.enc，輸入舊密碼與新密碼，會下載一個用新密碼加密的 data.enc，再上傳取代 GitHub 上的檔案即可。全部在你的瀏覽器裡完成，不會上傳到任何地方。</p>
+<input type="file" id="f" accept=".enc,application/json"><input type="password" id="o" placeholder="舊密碼"><input type="password" id="n" placeholder="新密碼（建議 12 字以上）"><button id="go">產生新的 data.enc</button><p id="m"></p>
+<script>
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),e64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+async function key(pw,salt,it,use){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,[use])}
+go.onclick=async()=>{try{m.textContent='處理中…';const j=JSON.parse(await f.files[0].text());
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},await key(o.value,b64(j.salt),j.iter,'decrypt'),b64(j.ct));
+const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=250000;
+const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(n.value,salt,it,'encrypt'),pt);
+const out=JSON.stringify({v:1,salt:e64(salt),iv:e64(iv),iter:it,z:j.z,ct:e64(ct)});
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/json'}));a.download='data.enc';a.click();m.textContent='完成，已下載新的 data.enc'}
+catch(err){m.textContent='失敗：舊密碼錯誤或檔案不對'}};
+</script></body></html>
