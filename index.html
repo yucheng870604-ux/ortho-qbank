@@ -435,6 +435,7 @@ async function nchapter(ch){return NCACHE[ch]||(NCACHE[ch]=(await nfetch(ch)).ht
 function noteChsFor(q){if(!D.notesCh)return[];if(q.year==='OKU15')return D.notesCh.includes(q.ch)?[q.ch]:[];if(q.year==='OKU14')return((D.map14||{})[q.ch]||[]).filter(c=>D.notesCh.includes(c));return[]}
 function chQuestions(ch){return D.questions.filter(q=>q.year==='OKU15'&&q.ch===ch||q.year==='OKU14'&&((D.map14||{})[q.ch]||[]).includes(ch)).map(q=>q.id)}
 function noteLinks(qid){const cs=noteChsFor(QI[qid]);return cs.length?`<p>${cs.map(c=>`<button class="chip" data-note="${c}">📖 看本章筆記 Ch.${c}</button>`).join('')}</p>`:''}
+const EXT_NOTES=[{title:'Fracture 骨折筆記',sub:'Notion（別人分享的頁面）',url:'https://app.notion.com/p/fracture-8f85dca0e2744bb38c9bf957445a1e54?source=copy_link'}];
 let NF=LS.get('qb_nf',{topic:'',kw:''});
 async function notes(){
  setTitle('讀書筆記');const V0=VIEW;
@@ -448,7 +449,8 @@ async function notes(){
  M.innerHTML=`<div class="card"><input type="text" id="nkw" placeholder="搜尋全部筆記（例：Gustilo、骨鬆）" value="${esc(NF.kw)}">
  <div class="row" style="margin-top:8px"><button class="btn sm" id="nall">${nd===C.length?'✓ 已全部下載':'⬇ 下載全部筆記'}</button><span class="mut" id="nprog">離線可讀 ${nd}/${C.length} 章（全部約 ${Math.round(tot/1024)} MB）</span></div>
  <div class="row" style="margin-top:6px"><button class="btn sm" id="nhl">🖍 我的畫線與註解（${P.hl.length}）</button></div><div id="nres"></div></div>
- <div id="nlist"><div class="card"><button class="chip ${NF.topic?'':'on'}" data-t="">全部 ${C.length}</button>${TOPICS.map(t=>{const n=C.filter(c=>c.topic===t).length;return n?`<button class="chip ${NF.topic===t?'on':''}" data-t="${t}">${t} ${n}</button>`:''}).join('')}</div>
+ <div id="nlist"><div class="card"><h2>外部筆記</h2>${EXT_NOTES.map(x=>`<a class="li" href="${x.url}" target="_blank" rel="noopener" style="text-decoration:none">🔗 ${esc(x.title)}<small>${esc(x.sub)}　點了會開啟 Notion</small></a>`).join('')}</div>
+ <div class="card"><button class="chip ${NF.topic?'':'on'}" data-t="">全部 ${C.length}</button>${TOPICS.map(t=>{const n=C.filter(c=>c.topic===t).length;return n?`<button class="chip ${NF.topic===t?'on':''}" data-t="${t}">${t} ${n}</button>`:''}).join('')}</div>
  <div class="card">${C.filter(c=>!NF.topic||c.topic===NF.topic).map(c=>{const r=P.nr[c.ch];return `<button class="li" data-ch="${c.ch}">Ch.${c.ch}　${esc(c.title)}<small>${esc(c.topic)}　${c.heads.length} 節　${have[c.ch]?'✓ 離線可讀':c.kb+' KB'}${r?`　已讀到 ${Math.round(r*100)}%`:''}${P.hl.some(h=>h.ch===c.ch)?'　🖍':''}</small></button>`}).join('')}</div></div>`;
  M.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{NF.topic=b.dataset.t;LS.set('qb_nf',NF);notes()});
  M.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>go('note',{ch:+b.dataset.ch}));
