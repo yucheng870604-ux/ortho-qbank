@@ -294,27 +294,27 @@ function quiz(){
  const inv={};ord.forEach((o,i)=>inv[o]=i);
  const multi=q.answer.length!==1;
  let h=`<div class="row mut" style="margin-bottom:4px"><span class="tag">${esc(q.topic)}</span><span class="tag">${esc(q.year)}${q.group?' '+esc(q.group):''}</span>${q.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<span class="sp"></span><span>${esc(q.id)}</span></div>
- <div class="stem">${esc(q.stem)}</div><div class="mut" style="margin:-6px 0 8px">可複選</div>`;
+ <div class="stem">${esc(q.stem)}</div><div class="mut" style="margin:-6px 0 8px">可複選，都不對就按「皆非」</div>`;
  ord.forEach((o,i)=>{const sel=a.sel.includes(o),cor=q.answer.includes(o);let cls='opt'+(sel?' sel':''),mk='';
   if(shown){cls='opt'+(cor?' ok':sel?' bad':'');mk=cor?'✓':sel?'✗':''}
   h+=`<button class="${cls}" data-o="${o}"><span class="L">${L[i]}</span><span>${esc(q.options[o])}</span><span class="mk">${mk}</span></button>`});
  h+=`<div class="row" style="margin:6px 0 10px"><button class="ib ${r.star?'on':''}" id="star" title="標記">★</button><button class="ib ${s.flag[id]?'on':''}" id="uns" title="不確定">?</button><span class="sp"></span>
  <button class="ib" id="prev" ${s.i?'':'disabled'}>‹</button>`;
- if(s.mode==='tutor'&&!a.done)h+=`<button class="btn pri" id="sub" ${a.sel.length?'':'disabled'}>提交</button>`;
+ if(s.mode==='tutor'&&!a.done)h+=`<button class="btn pri" id="sub">${a.sel.length?'提交':'皆非'}</button>`;
  h+=`<button class="ib" id="next">${s.i<s.ids.length-1?'›':'✓'}</button></div>`;
  if(shown){const ok=sameSet(a.sel,q.answer);
-  h+=`<div class="card"><div class="res ${a.sel.length?ok?'ok':'bad':'bad'}">${a.sel.length?ok?'答對':'答錯':'未作答'}　<span class="mut">正解：${q.answer.map(o=>L[inv[o]]).join('、')||'皆非'}</span></div>
+  h+=`<div class="card"><div class="res ${ok?'ok':'bad'}">${ok?'答對':a.sel.length||a.done?'答錯':'未作答'}　<span class="mut">正解：${q.answer.map(o=>L[inv[o]]).join('、')||'皆非'}</span></div>
   <div class="expl">${explHTML(q,ord,inv)}
   <p class="mut">出處：${esc(q.source)}</p>${cardLinks(id)}${noteLinks(id)}</div></div>`}
  if(s.mode==='test'&&!s.finished)h+=`<button class="btn" id="fin" style="width:100%;margin-bottom:10px">交卷</button>`;
- h+=`<div class="card"><div class="grid">${s.ids.map((x,k)=>{const aa=s.ans[x]||{sel:[]};let c='';if(s.finished||s.mode==='tutor'&&aa.done)c=aa.sel.length&&sameSet(aa.sel,QI[x].answer)?'ok':'bad';else if(aa.sel.length)c='ans';return `<button data-k="${k}" class="${c} ${k===s.i?'cur':''} ${s.flag[x]?'fl':''}">${k+1}</button>`}).join('')}</div></div>`;
+ h+=`<div class="card"><div class="grid">${s.ids.map((x,k)=>{const aa=s.ans[x]||{sel:[]};let c='';if(s.finished||s.mode==='tutor'&&aa.done)c=sameSet(aa.sel,QI[x].answer)?'ok':'bad';else if(aa.sel.length)c='ans';return `<button data-k="${k}" class="${c} ${k===s.i?'cur':''} ${s.flag[x]?'fl':''}">${k+1}</button>`}).join('')}</div></div>`;
  M.innerHTML=h;
- if(!shown)M.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;const A=s.ans[id]=s.ans[id]||{sel:[]};const k=A.sel.indexOf(o);k<0?A.sel.push(o):A.sel.splice(k,1);b.classList.toggle('sel');saveSes();const sb=$('#sub');if(sb)sb.disabled=!A.sel.length;if(s.mode==='test')M.querySelector(`.grid [data-k="${s.i}"]`).className=A.sel.length?'ans cur':'cur'});
+ if(!shown)M.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;const A=s.ans[id]=s.ans[id]||{sel:[]};const k=A.sel.indexOf(o);k<0?A.sel.push(o):A.sel.splice(k,1);b.classList.toggle('sel');saveSes();const sb=$('#sub');if(sb)sb.textContent=A.sel.length?'提交':'皆非';if(s.mode==='test')M.querySelector(`.grid [data-k="${s.i}"]`).className=A.sel.length?'ans cur':'cur'});
  $('#star').onclick=()=>{r.star=!r.star;saveP();$('#star').classList.toggle('on',r.star)};
  $('#uns').onclick=()=>{s.flag[id]=!s.flag[id];saveSes();$('#uns').classList.toggle('on',s.flag[id]);if(a.done&&s.mode==='tutor'){r.unsure=s.flag[id];saveP()}};
  $('#prev').onclick=()=>{s.i--;saveSes();quiz();window.scrollTo(0,0)};
  $('#next').onclick=()=>{if(s.i<s.ids.length-1){s.i++;saveSes();quiz();window.scrollTo(0,0)}else if(s.mode==='test'&&!s.finished){if(confirm('確定交卷？'))finishTest()}else{s.finished=true;saveSes();go('result')}};
- const sb=$('#sub');if(sb)sb.onclick=()=>{const A=s.ans[id];A.done=true;grade(id,sameSet(A.sel,q.answer),s.flag[id]);saveSes();quiz()};
+ const sb=$('#sub');if(sb)sb.onclick=()=>{const A=s.ans[id]=s.ans[id]||{sel:[]};A.done=true;grade(id,sameSet(A.sel,q.answer),s.flag[id]);saveSes();quiz()};
  const fb=$('#fin');if(fb)fb.onclick=()=>{const un=s.ids.filter(x=>!(s.ans[x]&&s.ans[x].sel.length)).length;if(confirm(un?`還有 ${un} 題未作答，確定交卷？`:'確定交卷？'))finishTest()};
  M.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{s.i=+b.dataset.k;saveSes();quiz();window.scrollTo(0,0)});
  M.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>go('card',b.dataset.card));
@@ -333,16 +333,16 @@ function explHTML(q,ord,inv){
  if(orig)h+=`<details class="dorig"><summary>共筆原始詳解</summary>${orig}</details>`;
  return h}
 function sameSet(a,b){return a.length===b.length&&a.every(x=>b.includes(x))}
-function finishTest(){const s=SES;clearInterval(window._tm);s.finished=true;s.end=Date.now();for(const id of s.ids){const A=s.ans[id]||{sel:[]};grade(id,!!A.sel.length&&sameSet(A.sel,QI[id].answer),s.flag[id])}saveSes();go('result')}
+function finishTest(){const s=SES;clearInterval(window._tm);s.finished=true;s.end=Date.now();for(const id of s.ids){const A=s.ans[id]||{sel:[]};grade(id,sameSet(A.sel,QI[id].answer),s.flag[id])}saveSes();go('result')}
 function result(){
- const s=SES;let ok=0;s.ids.forEach(id=>{const A=s.ans[id];if(A&&A.sel.length&&sameSet(A.sel,QI[id].answer))ok++});
+ const s=SES;let ok=0;s.ids.forEach(id=>{const A=s.ans[id]||{sel:[]};if(sameSet(A.sel,QI[id].answer))ok++});
  const tm=s.end?Math.round((s.end-s.start)/60000):null;
  setTitle(s.title+' 結果',()=>go(TAB));
  M.innerHTML=`<div class="card" style="text-align:center"><div class="big">${ok}／${s.ids.length}</div><div class="mut">正確率 ${Math.round(ok/s.ids.length*100)}%${tm!=null?`，用時 ${tm} 分鐘`:''}</div>
  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" id="rv">逐題檢討</button><button class="btn" id="wr">只做錯的再練</button></div></div>
- <div class="card">${s.ids.map((id,k)=>{const A=s.ans[id],g=A&&A.sel.length&&sameSet(A.sel,QI[id].answer);return `<button class="li" data-k="${k}">${g?'✓':'✗'} ${k+1}. ${esc(QI[id].stem.slice(0,60))}<small>${esc(id)}　${esc(QI[id].topic)}</small></button>`}).join('')}</div>`;
+ <div class="card">${s.ids.map((id,k)=>{const A=s.ans[id]||{sel:[]},g=sameSet(A.sel,QI[id].answer);return `<button class="li" data-k="${k}">${g?'✓':'✗'} ${k+1}. ${esc(QI[id].stem.slice(0,60))}<small>${esc(id)}　${esc(QI[id].topic)}</small></button>`}).join('')}</div>`;
  $('#rv').onclick=()=>{s.i=0;saveSes();go('quiz')};
- $('#wr').onclick=()=>{const w=s.ids.filter(id=>{const A=s.ans[id];return !(A&&A.sel.length&&sameSet(A.sel,QI[id].answer))});startSession(w,'tutor','錯題再練')};
+ $('#wr').onclick=()=>{const w=s.ids.filter(id=>{const A=s.ans[id]||{sel:[]};return !sameSet(A.sel,QI[id].answer)});startSession(w,'tutor','錯題再練')};
  M.querySelectorAll('.li').forEach(b=>b.onclick=()=>{s.i=+b.dataset.k;saveSes();go('quiz')});
 }
 // ---- review tab ----
