@@ -1,4 +1,4 @@
-const V='qb-v2';
+const V='qb-v3';
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','data.enc'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)));self.skipWaiting()});
 // keep 'qb-notes' (downloaded notes, managed by the page) across app updates

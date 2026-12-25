@@ -47,6 +47,12 @@ h2{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:600}
 .opt .mk{margin-left:auto;font-weight:700}
 .expl{border-left:4px solid var(--pri);padding:8px 12px;background:var(--card);border-radius:8px;margin-top:10px}
 .expl p{margin:4px 0}
+.dk{font-weight:700;font-size:1.05em;line-height:1.55;margin:2px 0 6px}
+.dh{margin:14px 0 4px;font-size:.9em;color:var(--pri)}
+.do{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line,rgba(128,128,128,.25));line-height:1.6}.do>b{flex:none;min-width:2.4em}.do.ok>b{color:var(--ok)}.do.bad>b{color:var(--bad)}
+.dt{overflow-x:auto;margin:8px 0}.dt table{border-collapse:collapse;width:100%;font-size:.93em}.dt th,.dt td{border:1px solid var(--line,rgba(128,128,128,.35));padding:5px 8px;text-align:left;vertical-align:top}.dt th{background:rgba(128,128,128,.13)}
+.dw,.dm{padding:8px 10px;border-radius:8px;background:rgba(128,128,128,.13)}.dw{border-left:3px solid var(--bad)}
+.dorig{margin:8px 0}.dorig summary{cursor:pointer;color:var(--pri)}
 .res{font-weight:700;font-size:18px}
 .res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
@@ -298,7 +304,7 @@ function quiz(){
  h+=`<button class="ib" id="next">${s.i<s.ids.length-1?'›':'✓'}</button></div>`;
  if(shown){const ok=sameSet(a.sel,q.answer);
   h+=`<div class="card"><div class="res ${a.sel.length?ok?'ok':'bad':'bad'}">${a.sel.length?ok?'答對':'答錯':'未作答'}　<span class="mut">正解：${q.answer.map(o=>L[inv[o]]).join('、')||'皆非'}</span></div>
-  <div class="expl">${q.explanation.length?q.explanation.map(l=>`<p>${esc(l).replace(/\{([A-E])\}/g,(m,x)=>{const k=x.charCodeAt(0)-65;return inv[k]!=null?'<b>'+L[inv[k]]+'</b>':x})}</p>`).join(''):'<p class="mut">原始資料無詳解</p>'}
+  <div class="expl">${explHTML(q,ord,inv)}
   <p class="mut">出處：${esc(q.source)}</p>${cardLinks(id)}${noteLinks(id)}</div></div>`}
  if(s.mode==='test'&&!s.finished)h+=`<button class="btn" id="fin" style="width:100%;margin-bottom:10px">交卷</button>`;
  h+=`<div class="card"><div class="grid">${s.ids.map((x,k)=>{const aa=s.ans[x]||{sel:[]};let c='';if(s.finished||s.mode==='tutor'&&aa.done)c=aa.sel.length&&sameSet(aa.sel,QI[x].answer)?'ok':'bad';else if(aa.sel.length)c='ans';return `<button data-k="${k}" class="${c} ${k===s.i?'cur':''} ${s.flag[x]?'fl':''}">${k+1}</button>`}).join('')}</div></div>`;
@@ -314,6 +320,18 @@ function quiz(){
  M.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>go('card',b.dataset.card));
  M.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>go('note',{ch:+b.dataset.note,from:'quiz'}));
 }
+function mapL(t,inv){return esc(t).replace(/\{([A-E])\}/g,(m,x)=>{const k=x.charCodeAt(0)-65;return inv[k]!=null?'<b>'+L[inv[k]]+'</b>':x})}
+function explHTML(q,ord,inv){
+ const orig=q.explanation.map(l=>`<p>${mapL(l,inv)}</p>`).join(''),d=q.detail;
+ if(!d)return orig||'<p class="mut">原始資料無詳解</p>';
+ let h=`<div class="dk">${mapL(d.k,inv)}</div><h4 class="dh">逐選項解析</h4>`;
+ ord.forEach((o,i)=>{const c=q.answer.includes(o);h+=`<div class="do ${c?'ok':'bad'}"><b>${L[i]} ${c?'✓':'✗'}</b><span>${mapL(d.o[o]||'',inv)}</span></div>`});
+ if(d.x)h+='<h4 class="dh">延伸知識</h4>'+d.x.map(t=>Array.isArray(t)?`<div class="dt"><table><tr>${t[0].map(c=>`<th>${mapL(c,inv)}</th>`).join('')}</tr>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${mapL(c,inv)}</td>`).join('')}</tr>`).join('')}</table></div>`:`<p>${mapL(t,inv)}</p>`).join('');
+ if(d.w)h+=`<p class="dw">⚠ ${mapL(d.w,inv)}</p>`;
+ if(d.m)h+=`<p class="dm">💡 ${mapL(d.m,inv)}</p>`;
+ h+=`<p class="mut">依據：${esc(d.s)}</p>`;
+ if(orig)h+=`<details class="dorig"><summary>共筆原始詳解</summary>${orig}</details>`;
+ return h}
 function sameSet(a,b){return a.length===b.length&&a.every(x=>b.includes(x))}
 function finishTest(){const s=SES;clearInterval(window._tm);s.finished=true;s.end=Date.now();for(const id of s.ids){const A=s.ans[id]||{sel:[]};grade(id,!!A.sel.length&&sameSet(A.sel,QI[id].answer),s.flag[id])}saveSes();go('result')}
 function result(){
